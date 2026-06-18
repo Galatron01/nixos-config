@@ -154,6 +154,23 @@
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
+  # Automatic NixOS updates
+  system.autoUpgrade = {
+    enable = true;
+    dates = "weekly";
+  };
+
+  # Automatic cleanup of old Nix generations
+  nix.gc = {
+    automatic = true;
+    dates = "daily";
+    options = "--delete-older-than 10d";
+  };
+
+  # Optimise the Nix store
+  nix.settings.auto-optimise-store = true;
+
+
   system.stateVersion = "26.05"; # Did you read the comment?
 
 # making fish shell
